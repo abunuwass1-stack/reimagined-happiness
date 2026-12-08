@@ -1,1 +1,126 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>منو بشبهك؟</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#101010;color:white;
+font-family:Arial,Tahoma,sans-serif;
+text-align:center;
+}
+header{
+padding:35px 15px 20px;
+background:linear-gradient(145deg,#252016,#080808);
+border-bottom:2px solid #c99b36;
+}
+h1{font-size:37px;color:#e7b943;margin:8px 0}
+header p{color:#ddd;font-size:17px}
+.container{max-width:480px;margin:auto;padding:20px}
+.card{
+background:#1b1b1b;border:1px solid #806329;
+border-radius:20px;padding:22px;margin:18px 0;
+}
+h2{color:#e7b943}
+.upload{
+display:block;border:2px dashed #c99b36;
+border-radius:16px;padding:30px 10px;
+cursor:pointer;color:#e7b943;font-size:18px;
+}
+.upload input{display:none}
+#preview{
+display:none;width:190px;height:190px;
+object-fit:cover;border-radius:18px;
+margin:20px auto;border:3px solid #d6ad4b;
+}
+button{
+width:100%;padding:16px;border:0;
+border-radius:12px;background:linear-gradient(90deg,#a87919,#f0ce69);
+color:#17120a;font-size:19px;font-weight:bold;
+cursor:pointer;margin-top:15px;
+}
+button:disabled{opacity:.5}
+.note{color:#aaa;font-size:13px;line-height:1.8}
+#message{color:#f2cf72;line-height:1.8;margin-top:15px}
+footer{padding:25px;color:#999;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div style="font-size:45px">👑</div>
+<h1>منو بشبهك؟</h1>
+<p>اكتشف شخصيتك الفنية والرياضية!</p>
+</header>
+
+<main class="container">
+<div class="card">
+<h2>🔥 تحدي الشبه</h2>
+<p>ارفع صورتك وخلي الذكاء الاصطناعي يحلل ستايلك ومظهرك العام ويقترح ليك شخصية مناسبة.</p>
+
+<label class="upload">
+📸 اضغط هنا لاختيار صورتك
+<input type="file" id="photo" accept="image/*">
+</label>
+
+<img id="preview" alt="معاينة صورتك">
+
+<button id="analyze" disabled>✨ اكتشف شبيهك</button>
+<div id="message"></div>
+</div>
+
+<div class="card">
+<h2>كيف يعمل التحدي؟</h2>
+<p>1️⃣ اختار صورتك.</p>
+<p>2️⃣ أرسل الصورة للتحليل.</p>
+<p>3️⃣ احصل على بطاقة نتيجتك وشاركها مع أصحابك.</p>
+</div>
+
+<p class="note">
+التحدي للترفيه فقط. لا يستخدم للتعرف على هوية الأشخاص أو إثبات تشابه الوجوه.
+</p>
+</main>
+
+<footer>
+© منو بشبهك؟ | تحدي الذكاء الاصطناعي 😂
+</footer>
+
+<script>
+const photo=document.getElementById('photo');
+const preview=document.getElementById('preview');
+const analyze=document.getElementById('analyze');
+const message=document.getElementById('message');
+
+photo.addEventListener('change',()=>{
+const file=photo.files[0];
+if(!file)return;
+
+if(!file.type.startsWith('image/')){
+message.textContent='الرجاء اختيار صورة صحيحة.';
+return;
+}
+
+if(file.size>8*1024*1024){
+message.textContent='حجم الصورة أكبر من 8 ميجابايت.';
+photo.value='';
+return;
+}
+
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+analyze.disabled=false;
+message.textContent='تم اختيار الصورة بنجاح ❤️';
+});
+
+analyze.addEventListener('click',()=>{
+message.textContent=
+'صورتك جاهزة! واجهة الموقع اكتملت، وباقي ربط محرك الذكاء الاصطناعي لتفعيل النتائج الحقيقية.';
+});
+</script>
+</body>
+</html>
+
